@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utopia Uniformes — Uniformes que carregam a identidade da sua empresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#272728; --paper:#F7F6F6; --rosa:#F63E81; --rosa-texto:#C71F5E; --linha:#D9D6D6;
+  --wrap:1200px; --gut:max(20px, calc((100vw - var(--wrap)) / 2));
+  --r:4px;
+  --zz:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpolygon points='0,12 12,0 24,12' fill='black'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper)}
+body{font-family:"Open Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.55;position:relative;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:calc(var(--wrap) + 40px);margin:0 auto;padding:0 20px}
+.display{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
+.label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.on-ink :focus-visible{outline-color:var(--paper)}
+
+/* variant switch */
+.switch{background:var(--ink);color:var(--paper)}
+.switch .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.switch p{font-size:13px}
+.switch .opts{display:flex;gap:6px}
+.switch button{font:600 13px "Open Sans";color:var(--paper);background:transparent;border:1px solid #5a5a5c;border-radius:999px;padding:6px 14px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--rosa);border-color:var(--rosa);color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:700 15px "Open Sans";text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--paper);color:var(--ink)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn svg{width:18px;height:18px}
+
+/* sections + pinking-shear edge */
+section,footer{position:relative}
+.bg-paper{background:var(--paper);color:var(--ink)}
+.bg-ink{background:var(--ink);color:var(--paper)}
+.bg-rosa{background:var(--rosa);color:var(--ink)}
+.zz::before{content:"";position:absolute;left:0;right:0;top:-11px;height:12px;background:inherit;-webkit-mask:var(--zz) repeat-x 0 0/24px 12px;mask:var(--zz) repeat-x 0 0/24px 12px}
+
+/* header */
+header{background:var(--paper)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.logo img{height:44px;width:auto}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{text-decoration:underline;text-decoration-style:dashed;text-decoration-color:var(--rosa);text-underline-offset:6px}
+.menu-btn{display:none;background:none;border:2px solid var(--ink);border-radius:999px;font:700 13px "Open Sans";letter-spacing:.1em;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.stitch-word{background-image:none;text-decoration:underline;text-decoration-style:dashed;text-decoration-color:var(--rosa);text-decoration-thickness:.07em;text-underline-offset:.1em}
+
+/* ruler */
+.ruler{height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='22'%3E%3Cg stroke='%23272728' stroke-width='1'%3E%3Cline x1='.5' y1='0' x2='.5' y2='22'/%3E%3Cline x1='10.5' y1='0' x2='10.5' y2='8'/%3E%3Cline x1='20.5' y1='0' x2='20.5' y2='8'/%3E%3Cline x1='25.5' y1='0' x2='25.5' y2='14'/%3E%3Cline x1='30.5' y1='0' x2='30.5' y2='8'/%3E%3Cline x1='40.5' y1='0' x2='40.5' y2='8'/%3E%3C/g%3E%3C/svg%3E") repeat-x}
+.ruler-v{width:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='50'%3E%3Cg stroke='%23272728' stroke-width='1'%3E%3Cline y1='.5' x1='0' y2='.5' x2='22'/%3E%3Cline y1='10.5' x1='0' y2='10.5' x2='8'/%3E%3Cline y1='20.5' x1='0' y2='20.5' x2='8'/%3E%3Cline y1='25.5' x1='0' y2='25.5' x2='14'/%3E%3Cline y1='30.5' x1='0' y2='30.5' x2='8'/%3E%3Cline y1='40.5' x1='0' y2='40.5' x2='8'/%3E%3C/g%3E%3C/svg%3E") repeat-y}
+
+.tag{display:inline-flex;align-items:center;gap:8px;border:1.5px solid currentColor;border-radius:999px;padding:4px 12px 4px 8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
+
+/* HERO A */
+.hero-a{padding:40px 0 120px}
+.hero-a .grid{display:grid;grid-template-columns:1fr 40%;grid-template-rows:auto auto auto;column-gap:40px;position:relative}
+.hero-a .photo{grid-column:2;grid-row:1/4;position:relative;display:flex;gap:10px}
+.hero-a .photo .ruler-v{flex:none;order:2;transform:scaleX(-1)}
+.hero-a .photo figure{flex:1;position:relative}
+.hero-a .photo img{width:100%;aspect-ratio:3/4.4;object-fit:cover;object-position:50% 45%;border-radius:var(--r)}
+.hero-a .photo figcaption{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero-a h1{grid-column:1/3;grid-row:1;position:relative;z-index:2;font-size:clamp(52px,9.4vw,140px);padding-top:clamp(24px,5vw,80px);max-width:12.5ch}
+.hero-a .sub{grid-column:1;grid-row:2;font-size:20px;max-width:30ch;margin-top:36px}
+.hero-a .ctas{grid-column:1;grid-row:3;display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;align-self:start}
+.hero-a .tagline{margin-bottom:24px}
+
+/* HERO B */
+.hero-b{display:none;padding:56px 0 120px;overflow:hidden}
+body.v-b .hero-a{display:none}
+body.v-b .hero-b{display:block}
+.hero-b .grid{display:grid;grid-template-columns:1fr 34%;position:relative}
+.hero-b h1{grid-column:1/3;grid-row:1;position:relative;z-index:2;font-size:clamp(56px,10vw,150px);max-width:12ch;padding-top:20px}
+.hero-b .cut{grid-column:2;grid-row:1/3;justify-self:end;width:100%;position:relative}
+.hero-b .cut img{width:100%;aspect-ratio:2/3.1;object-fit:cover;object-position:38% 50%;border-radius:var(--r);border:6px solid var(--ink)}
+.hero-b .cut .tag{position:absolute;left:-14px;bottom:28px;background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.hero-b .box{grid-column:1;grid-row:2;align-self:end;margin-top:48px;background:var(--paper);border-radius:var(--r);padding:28px;max-width:560px;display:flex;flex-direction:column;gap:20px;position:relative;z-index:2}
+.hero-b .box p{font-size:19px}
+.hero-b .box .ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+/* SOLUÇÕES */
+.sol{padding:120px 0 140px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.sec-head h2{font-size:clamp(44px,7vw,104px)}
+.sol .sec-head p{max-width:34ch;color:#cfcdcd}
+.rows{list-style:none;border-top:1.5px dashed #6a6a6c}
+.row{border-bottom:1.5px dashed #6a6a6c;position:relative}
+.row a{display:grid;grid-template-columns:minmax(0,15vw) 1.1fr 1fr 220px;align-items:center;gap:28px;padding:28px 0;text-decoration:none;color:inherit}
+.row .num{font-family:"Archivo";font-weight:800;font-size:clamp(72px,8.4vw,124px);line-height:.85;color:var(--rosa);letter-spacing:-.03em}
+.row .name{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.row h3{font-size:clamp(26px,2.6vw,38px);line-height:.95}
+.row .desc{color:#d9d7d7;font-size:15px}
+.row .min{display:block;margin-top:8px;color:var(--rosa);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.row .slot{position:relative;height:100%;display:flex;align-items:center;justify-content:flex-end}
+.row .arrow{width:52px;height:52px;border:1.5px solid var(--paper);border-radius:50%;display:grid;place-items:center;transition:opacity .2s}
+.row .arrow svg{width:20px;height:20px}
+.row figure{position:absolute;right:0;top:50%;width:200px;height:240px;transform:translateY(-50%);z-index:4;pointer-events:none;clip-path:inset(50% 0 50% 0);transition:clip-path .45s cubic-bezier(.6,0,.2,1)}
+.row figure img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);border:5px solid var(--paper);background:var(--paper)}
+.row a:hover figure,.row a:focus-visible figure{clip-path:inset(0 0 0 0)}
+.row a:hover .arrow,.row a:focus-visible .arrow{opacity:0}
+.row a:hover h3,.row a:focus-visible h3{color:var(--rosa)}
+
+/* MONTE */
+.monte{padding:120px 0 140px}
+.monte .sec-head h2{max-width:9ch}
+.builder{background:var(--paper);border-radius:var(--r);border:2px solid var(--ink)}
+.builder .intro{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding:18px 24px;border-bottom:1.5px dashed var(--ink)}
+.builder .intro p{font-size:15px;max-width:60ch}
+.steps{display:grid;grid-template-columns:1.25fr 1.15fr .9fr}
+.step{border:0;padding:28px 24px;min-width:0}
+.step + .step{border-left:1.5px dashed var(--ink)}
+.step legend{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;padding:0;float:left;width:100%}
+.step legend + *{clear:both}
+.step legend .n{font-family:"Archivo";font-weight:800;font-size:44px;line-height:.8;color:var(--rosa-texto)}
+.step legend .t{font-family:"Archivo";font-weight:800;font-size:20px;text-transform:uppercase}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--ink);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;cursor:pointer;transition:background .15s}
+.opt small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rosa-texto)}
+.opt.tech span{border-radius:var(--r);padding:10px 14px;min-width:150px}
+.opt input:checked + span{background:var(--ink);color:var(--paper)}
+.opt input:checked + span small{color:var(--rosa)}
+.opt input:focus-visible + span{outline:3px solid var(--rosa-texto);outline-offset:2px}
+.opt span:hover{background:#ecebeb}
+.opt input:checked + span:hover{background:var(--ink)}
+.qty{display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:999px;width:max-content;overflow:hidden}
+.qty button{width:52px;background:transparent;border:0;font:800 22px "Archivo";cursor:pointer;color:var(--ink)}
+.qty button:hover{background:#ecebeb}
+.qty input{width:84px;border:0;border-left:1.5px dashed var(--ink);border-right:1.5px dashed var(--ink);text-align:center;font:800 26px "Archivo";background:transparent;color:var(--ink);padding:10px 0;-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.qty-label{display:block;font-size:13px;margin-top:10px;color:#4a4a4c}
+.result{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:20px 24px;border-radius:0 0 2px 2px}
+.result .minbox{display:flex;flex-direction:column}
+.result .minbox b{font-family:"Archivo";font-weight:800;font-size:34px;line-height:1;text-transform:uppercase}
+.result .status{font-size:15px;display:flex;gap:10px;align-items:flex-start}
+.result .status::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--paper)}
+.result .status[data-s="low"]::before{background:var(--rosa)}
+.result .status[data-s="low"]{color:#ffd0e1}
+.btn-wa{background:var(--rosa);color:var(--ink);border-color:var(--rosa)}
+.btn-wa:hover{background:var(--paper);border-color:var(--paper)}
+.btn-wa[aria-disabled="true"]{background:transparent;color:#8c8a8a;border-color:#5a5a5c;pointer-events:none}
+
+/* PROCESSO */
+.proc{padding:120px 0 140px}
+.proc .ruler{margin-bottom:-11px;opacity:.9}
+.proc ol{list-style:none;display:flex;border-top:2px solid var(--ink)}
+.proc li{flex:1;padding:34px 24px 0 0;display:flex;flex-direction:column;gap:12px;position:relative}
+.proc li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.proc li .k{font-family:"Archivo";font-weight:800;font-size:clamp(56px,6vw,88px);line-height:.85;color:var(--ink)}
+.proc li h3{font-size:24px;line-height:1}
+.proc li p{font-size:15px;max-width:28ch}
+.proc li.hl{flex:1.5;background:var(--ink);color:var(--paper);padding:34px 28px 32px;margin-top:-2px;border-radius:0 0 var(--r) var(--r)}
+.proc li.hl::before{background:var(--rosa);border-color:var(--rosa)}
+.proc li.hl .k{color:var(--rosa)}
+.proc li.hl p{max-width:none;font-size:17px}
+.proc li.hl strong{color:var(--rosa)}
+
+/* CTA */
+.cta{padding:140px 0 150px;overflow:hidden}
+.cta .grid{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.cta h2{font-size:clamp(60px,11vw,170px);max-width:9ch}
+.cta .side{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.bow-tag{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:14px 18px;position:relative;z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px}
+.bow-tag .label{font-size:10px}
+.bow{width:clamp(96px,9vw,132px);aspect-ratio:403/372;overflow:hidden;position:relative;clip-path:polygon(0 13%,40% 13%,40% 0,100% 0,100% 100%,0 100%)}
+.bow img{position:absolute;max-width:none;width:576.9%;left:-474.4%;top:-161.3%}
+.cta .btn{font-size:17px;min-height:58px;padding:0 32px}
+
+/* footer */
+footer{padding:72px 0 40px}
+footer .grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+footer .logo-box{background:var(--paper);border-radius:var(--r);padding:16px 20px}
+footer .logo-box img{height:48px;width:auto}
+footer dl{display:flex;gap:48px;flex-wrap:wrap}
+footer dt{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa);margin-bottom:6px}
+footer dd{font-size:15px}
+footer .base{margin-top:56px;padding-top:20px;border-top:1.5px dashed #6a6a6c;font-size:13px;color:#bdbbbb}
+
+/* thread */
+#thread{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:5;overflow:visible}
+
+/* responsive */
+@media (max-width:900px){
+  nav ul{display:none}
+  .menu-btn{display:inline-block}
+  header .hide-m{display:none}
+  nav.open ul{display:flex;flex-direction:column;position:absolute;top:84px;left:0;right:0;background:var(--paper);padding:16px 20px 24px;gap:16px;border-bottom:1.5px dashed var(--ink);z-index:20}
+  .hero-a{padding:12px 0 96px}
+  .hero-a .grid{grid-template-columns:1fr;row-gap:0}
+  .hero-a .photo{grid-column:1;grid-row:1}
+  .hero-a .photo .ruler-v{display:none}
+  .hero-a .photo{align-items:flex-start;height:auto}
+  .hero-a .photo img{aspect-ratio:4/3.4;height:auto;align-self:flex-start;object-position:50% 62%}
+  .hero-a .photo figcaption{display:none}
+  .hero-a h1{grid-column:1;grid-row:2;margin-top:-.62em;padding-top:0;font-size:clamp(44px,12.6vw,96px)}
+  .hero-a h1 .bgw{background:var(--paper);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .08em}
+  .hero-a .sub{grid-column:1;grid-row:3;font-size:18px;margin-top:24px}
+  .hero-a .ctas{grid-column:1;grid-row:4}
+  .hero-b{padding:36px 0 96px}
+  .hero-b .grid{grid-template-columns:1fr 46%}
+  .hero-b h1{font-size:clamp(46px,13.4vw,100px);padding-top:0}
+  .hero-b .cut{grid-row:1;align-self:start;margin-top:52%}
+  .hero-b .cut .tag{display:none}
+  .hero-b .box{grid-column:1/3;padding:22px;margin-top:28px}
+  .sol,.monte,.proc{padding:88px 0 104px}
+  .row a{grid-template-columns:auto 1fr;gap:6px 18px;padding:24px 0}
+  .row .num{grid-row:1/3;font-size:64px;align-self:start}
+  .row .desc{grid-column:2}
+  .row .slot{grid-column:1/3;justify-content:stretch;margin-top:14px}
+  .row .arrow{display:none}
+  .row figure{position:static;transform:none;width:100%;height:170px;clip-path:none}
+  .row figure img{object-fit:contain;border-width:0;background:#ecebeb}
+  .steps{grid-template-columns:1fr}
+  .step + .step{border-left:0;border-top:1.5px dashed var(--ink)}
+  .result{grid-template-columns:1fr;gap:14px}
+  .proc ol{flex-direction:column;border-top:0;border-left:2px solid var(--ink);margin-left:6px}
+  .proc .ruler{display:none}
+  .proc li{padding:0 0 36px 28px}
+  .proc li::before{top:6px;left:-8px}
+  .proc li.hl{margin:0 0 36px -2px;padding:24px 22px 24px 28px;border-radius:0 var(--r) var(--r) 0}
+  .proc li.hl::before{top:30px}
+  .cta{padding:104px 0 112px}
+}
+@media (prefers-reduced-motion:reduce){
+  .row figure{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <div class="wrap">
+    <p>Estudo de home · direção cartela de tecidos</p>
+    <div class="opts" role="group" aria-label="Variação do hero">
+      <button type="button" aria-pressed="true" data-v="a">Hero A · foto à direita</button>
+      <button type="button" aria-pressed="false" data-v="b">Hero B · bloco rosa</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Utopia Uniformes, início"><img src="./img/logo-utopia.png" alt="Utopia" width="104" height="44"></a>
+    <nav id="nav" aria-label="Principal">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <ul id="nav-list">
+        <li><a href="#solucoes">Soluções</a></li>
+        <li><a href="#monte">Monte seu pedido</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-ink hide-m" href="#monte">Pedir orçamento</a>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- HERO A -->
+  <section class="hero-a bg-paper" aria-labelledby="h1a">
+    <div class="wrap">
+      <div class="grid">
+        <div class="photo">
+          <div class="ruler-v" aria-hidden="true"></div>
+          <figure>
+            <img src="./img/equipe.jpg" alt="Equipe da Utopia Uniformes vestindo camisetas da campanha Setembro Amarelo produzidas pela própria fábrica" width="1086" height="1448">
+            <figcaption><span>Equipe Utopia</span><span>Produção própria</span></figcaption>
+          </figure>
+        </div>
+        <h1 id="h1a" class="display"><span class="bgw">Uniformes que carregam a <span class="stitch-word">identidade</span> da sua empresa.</span></h1>
+        <p class="sub">Produção própria há mais de 20 anos. Do tecido ao acabamento.</p>
+        <div class="ctas">
+          <a class="btn btn-ink" href="#monte">Pedir orçamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-line" href="#solucoes">Ver soluções</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO B -->
+  <section class="hero-b bg-rosa" aria-labelledby="h1b">
+    <div class="wrap">
+      <div class="grid">
+        <h1 id="h1b" class="display">Uniformes que carregam a identidade da sua empresa.</h1>
+        <div class="cut">
+          <img src="./img/equipe.jpg" alt="Equipe da Utopia Uniformes vestindo camisetas produzidas pela própria fábrica" width="1086" height="1448">
+          <span class="tag">Equipe Utopia</span>
+        </div>
+        <div class="box">
+          <p>Produção própria há mais de 20 anos. Do tecido ao acabamento.</p>
+          <div class="ctas">
+            <a class="btn btn-ink" href="#monte">Pedir orçamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-line" href="#solucoes">Ver soluções</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUÇÕES -->
+  <section id="solucoes" class="sol bg-ink on-ink zz" aria-labelledby="h-sol">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-sol" class="display">Nossas soluções</h2>
+        <p>Diferentes modelos, tecidos e técnicas de personalização para atender às necessidades de cada cliente.</p>
+      </div>
+      <ol class="rows" id="rows"></ol>
+    </div>
+  </section>
+
+  <!-- MONTE SEU PEDIDO -->
+  <section id="monte" class="monte bg-rosa zz" aria-labelledby="h-monte">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-monte" class="display">Monte seu pedido</h2>
+      </div>
+      <form class="builder" id="builder" onsubmit="return false">
+        <div class="intro">
+          <p>Escolha a peça, a técnica e a quantidade. O mínimo da combinação aparece na hora.</p>
+          <span class="tag">Orçamento via WhatsApp</span>
+        </div>
+        <div class="steps">
+          <fieldset class="step">
+            <legend><span class="n">1</span><span class="t">Peça</span></legend>
+            <div class="opts" id="pecas"></div>
+          </fieldset>
+          <fieldset class="step">
+            <legend><span class="n">2</span><span class="t">Técnica</span></legend>
+            <div class="opts" id="tecnicas"></div>
+          </fieldset>
+          <div class="step" role="group" aria-labelledby="lg-qtd">
+            <div class="legend-like" style="display:flex;align-items:baseline;gap:12px;margin-bottom:18px" id="lg-qtd"><span class="n" style="font-family:Archivo;font-weight:800;font-size:44px;line-height:.8;color:var(--rosa-texto)">3</span><span class="t" style="font-family:Archivo;font-weight:800;font-size:20px;text-transform:uppercase">Quantidade</span></div>
+            <div class="qty">
+              <button type="button" id="menos" aria-label="Diminuir quantidade">−</button>
+              <input id="qtd" type="number" inputmode="numeric" min="1" max="99999" value="10" aria-label="Quantidade de peças">
+              <button type="button" id="mais" aria-label="Aumentar quantidade">+</button>
+            </div>
+            <span class="qty-label">unidades</span>
+          </div>
+        </div>
+        <div class="result on-ink">
+          <div class="minbox"><span class="label" style="color:var(--rosa)">Mínimo da combinação</span><b id="min">—</b></div>
+          <p class="status" id="status" aria-live="polite"></p>
+          <a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener">Enviar no WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="processo" class="proc bg-paper zz" aria-labelledby="h-proc">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-proc" class="display">Como produzimos</h2>
+        <span class="tag">4 etapas</span>
+      </div>
+      <div class="ruler" aria-hidden="true"></div>
+      <ol>
+        <li><span class="k" aria-hidden="true">01</span><h3 class="display">Orçamento</h3><p>Você conta o que precisa: peça, técnica e quantidade.</p></li>
+        <li><span class="k" aria-hidden="true">02</span><h3 class="display">Layout personalizado</h3><p>Criamos a arte com a identidade da sua empresa para aprovação.</p></li>
+        <li class="hl"><span class="k" aria-hidden="true">03</span><h3 class="display">Medidas</h3><p>Enviamos <strong>tabela de medidas digital e peças físicas para aprovação, que ficam com o cliente por até 7 dias</strong>.</p></li>
+        <li><span class="k" aria-hidden="true">04</span><h3 class="display">Produção</h3><p>Produção própria, do tecido ao acabamento.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta bg-rosa zz" aria-labelledby="h-cta">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="h-cta" class="display">Vamos vestir a sua equipe?</h2>
+        <div class="side">
+          <div class="bow-tag" aria-hidden="true"><div class="bow" id="bow"><img src="./img/logo-utopia.png" alt=""></div><span class="label">Arremate</span></div>
+          <a class="btn btn-ink" href="#monte">Pedir orçamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contato" class="bg-ink on-ink zz">
+  <div class="wrap">
+    <div class="grid">
+      <div class="logo-box"><img src="./img/logo-utopia.png" alt="Utopia Uniformes" width="113" height="48"></div>
+      <dl>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5528999597551" target="_blank" rel="noopener">28 99959-7551</a><br><a href="https://wa.me/5528999648493" target="_blank" rel="noopener">28 99964-8493</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:utopiauniformes@hotmail.com">utopiauniformes@hotmail.com</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/utopia.uniformes" target="_blank" rel="noopener">@utopia.uniformes</a></dd></div>
+      </dl>
+    </div>
+    <p class="base">Utopia Uniformes · Produção própria há mais de 20 anos.</p>
+  </div>
+</footer>
+
+<svg id="thread" aria-hidden="true">
+  <defs><mask id="sew" maskUnits="userSpaceOnUse"><path id="sewPath" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs>
+  <g mask="url(#sew)">
+    <path id="halo" fill="none" stroke="#F7F6F6" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 9" opacity=".9"/>
+    <path id="fio" fill="none" stroke="#F63E81" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 9"/>
+  </g>
+</svg>
+
+<script>
+const PECAS = [
+  {id:"camisetas", nome:"Camisetas", msg:"camisetas", ref:"01", img:"camisetas.png",
+   desc:"Versátil e confortável, ideal para o dia a dia, equipes operacionais, atendimento e comércio.",
+   resumo:"DTF sem mínimo · Silk mín. 10",
+   tec:[{n:"DTF",min:0},{n:"Silk screen",min:10},{n:"Sublimação",min:null},{n:"Bordado",min:null}]},
+  {id:"polos", nome:"Polos", msg:"polos", ref:"02", img:"polos.png",
+   desc:"Conforto e apresentação alinhada para vendas, recepção e ambientes corporativos.",
+   resumo:"Silk mín. 10 · Bordado mín. 4",
+   tec:[{n:"Silk screen",min:10},{n:"Bordado",min:4},{n:"DTF",min:null}]},
+  {id:"promocionais", nome:"Camisas promocionais", msg:"camisas promocionais", ref:"03", img:"promocionais.png",
+   desc:"Opção econômica para eventos, campanhas e datas comemorativas.",
+   resumo:"Sem pedido mínimo",
+   tec:[{n:"DTF",min:0},{n:"Silk screen",min:0},{n:"Sublimação",min:0}]},
+  {id:"sociais", nome:"Camisas sociais", msg:"camisas sociais", ref:"04", img:"sociais.png",
+   desc:"Apresentação elegante e profissional para escritórios, recepção e atendimento.",
+   resumo:"Bordado mín. 4",
+   tec:[{n:"Bordado",min:4}]},
+  {id:"operacionais", nome:"Uniformes operacionais", msg:"uniformes operacionais", ref:"05", img:"operacionais.png",
+   desc:"Peças para a rotina de trabalho mais pesada, em brim, helanca e outros tecidos.",
+   resumo:"Bordado mín. 4",
+   tec:[{n:"Bordado",min:4}]}
+];
+const WA = "5528999597551";
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const minLabel = m => m === null ? "Consultar mínimo" : m === 0 ? "Sem mínimo" : `Mín. ${m} unid.`;
+
+// Soluções
+document.getElementById("rows").innerHTML = PECAS.map(p => `
+  <li class="row"><a href="#monte" data-peca="${p.id}">
+    <span class="num" aria-hidden="true">${p.ref}</span>
+    <span class="name"><span class="tag">Ref. ${p.ref}</span><h3 class="display">${p.nome}</h3></span>
+    <span class="desc">${p.desc}<span class="min">${p.resumo}</span></span>
+    <span class="slot"><span class="arrow">${arrow}</span>
+      <figure><img src="./img/${p.img}" alt="${p.nome} produzidas pela Utopia com a marca de um cliente" loading="lazy"></figure></span>
+  </a></li>`).join("");
+
+// Builder
+const $p = document.getElementById("pecas"), $t = document.getElementById("tecnicas"),
+      $q = document.getElementById("qtd"), $min = document.getElementById("min"),
+      $s = document.getElementById("status"), $wa = document.getElementById("wa");
+let peca = PECAS[0], tec = peca.tec[1];
+
+$p.innerHTML = PECAS.map((p,i) => `<label class="opt"><input type="radio" name="peca" value="${p.id}" ${i===0?"checked":""}><span>${p.nome}</span></label>`).join("");
+
+function renderTec(){
+  if (!peca.tec.includes(tec)) tec = peca.tec.find(t => t.min !== null) || peca.tec[0];
+  $t.innerHTML = peca.tec.map(t => `<label class="opt tech"><input type="radio" name="tec" value="${t.n}" ${t===tec?"checked":""}><span>${t.n}<small>${minLabel(t.min)}</small></span></label>`).join("");
+}
+function update(){
+  let q = parseInt($q.value, 10);
+  if (!Number.isFinite(q) || q < 1) q = 1;
+  if (q > 99999) q = 99999;
+  const m = tec.min;
+  $min.textContent = m === null ? "A consultar" : m === 0 ? "Sem mínimo" : `${m} unid.`;
+  let ok = true;
+  if (m === null){ $s.dataset.s = "info"; $s.textContent = `O catálogo não informa mínimo para ${tec.n.toLowerCase()} em ${peca.msg}. A equipe confirma no orçamento.`; }
+  else if (q < m){ ok = false; $s.dataset.s = "low"; $s.textContent = `Abaixo do mínimo: faltam ${m - q} ${m - q === 1 ? "unidade" : "unidades"} para ${tec.n.toLowerCase()} em ${peca.msg}.`; }
+  else { $s.dataset.s = "ok"; $s.textContent = `${q} ${q===1?"unidade":"unidades"} atende ao mínimo desta combinação.`; }
+  const msg = `Olá! Quero orçamento de ${peca.msg} com ${tec.n}, ${q} unidades.`;
+  $wa.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  $wa.setAttribute("aria-disabled", ok ? "false" : "true");
+  $wa.tabIndex = ok ? 0 : -1;
+}
+function setPeca(id){
+  peca = PECAS.find(p => p.id === id);
+  $p.querySelector(`input[value="${id}"]`).checked = true;
+  renderTec(); update();
+}
+$p.addEventListener("change", e => setPeca(e.target.value));
+$t.addEventListener("change", e => { tec = peca.tec.find(t => t.n === e.target.value); update(); });
+$q.addEventListener("input", update);
+$q.addEventListener("blur", () => { const v = parseInt($q.value,10); $q.value = Number.isFinite(v) && v > 0 ? Math.min(v,99999) : 1; update(); });
+document.getElementById("menos").onclick = () => { $q.value = Math.max(1, (parseInt($q.value,10)||1) - 1); update(); };
+document.getElementById("mais").onclick = () => { $q.value = Math.min(99999, (parseInt($q.value,10)||0) + 1); update(); };
+document.getElementById("rows").addEventListener("click", e => { const a = e.target.closest("a[data-peca]"); if (a) setPeca(a.dataset.peca); });
+renderTec(); update();
+
+// Nav
+const nav = document.getElementById("nav"), mb = nav.querySelector(".menu-btn");
+mb.onclick = () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); };
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); mb.setAttribute("aria-expanded","false"); }));
+
+// Variant switch
+document.querySelectorAll(".switch button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".switch button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.body.classList.toggle("v-b", b.dataset.v === "b");
+  build();
+});
+
+// Sewing thread
+const svg = document.getElementById("thread"), fio = document.getElementById("fio"),
+      halo = document.getElementById("halo"), sew = document.getElementById("sewPath");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+let L = 0;
+function build(){
+  const H = document.documentElement.scrollHeight, W = document.documentElement.clientWidth;
+  svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px";
+  const gut = Math.max(20, (W - 1200) / 2);
+  const xs = [Math.max(9, gut / 2), W - Math.max(9, gut / 2)];
+  const top = document.querySelector("header").getBoundingClientRect().bottom + scrollY;
+  const bounds = [...document.querySelectorAll("main > section.zz")].map(s => s.getBoundingClientRect().top + scrollY);
+  const b = document.getElementById("bow").getBoundingClientRect();
+  const bx = b.left + b.width * .5, by = b.top + scrollY + b.height * .3;
+  let side = 0, x = xs[0], d = `M ${x} ${top}`;
+  const bend = Math.min(70, W * .08);
+  bounds.forEach((y, i) => {
+    if (i === bounds.length - 1) return;
+    const nx = xs[side ^= 1];
+    d += ` L ${x} ${y - bend} C ${x} ${y}, ${nx} ${y - 20}, ${nx} ${y + bend}`;
+    x = nx;
+  });
+  const ty = by - Math.min(260, (by - bounds[bounds.length-1]) * .8);
+  d += ` L ${x} ${ty} C ${x} ${by}, ${bx - (bx > x ? 120 : -120)} ${by + 30}, ${bx} ${by}`;
+  [fio, halo, sew].forEach(p => p.setAttribute("d", d));
+  L = fio.getTotalLength();
+  sew.style.strokeDasharray = `${L} ${L}`;
+  draw();
+}
+function lengthAtY(y){
+  let lo = 0, hi = L;
+  for (let i = 0; i < 22; i++){ const mid = (lo + hi) / 2; if (fio.getPointAtLength(mid).y < y) lo = mid; else hi = mid; }
+  return lo;
+}
+let ticking = false;
+function draw(){
+  ticking = false;
+  if (reduce.matches){ sew.style.strokeDashoffset = 0; return; }
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  const len = atEnd ? L : lengthAtY(scrollY + innerHeight * .72);
+  sew.style.strokeDashoffset = L - len;
+}
+addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(draw); } }, {passive:true});
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 120); });
+reduce.addEventListener?.("change", draw);
+addEventListener("load", build);
+document.fonts?.ready.then(build);
+build();
+</script>
+</body>
+</html>
