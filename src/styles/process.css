@@ -1,0 +1,120 @@
+.proc {
+  padding: 120px 0 140px;
+}
+
+/* A régua encosta na linha do tempo, como no v0. */
+.proc .ruler {
+  margin-bottom: -11px;
+  opacity: 0.9;
+}
+
+.proc ol {
+  display: flex;
+  border-top: 2px solid var(--ink);
+}
+
+.proc li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 34px 24px 0 0;
+}
+
+.proc li::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.proc li .k {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(56px, 6vw, 88px);
+  line-height: 0.85;
+  color: var(--ink);
+}
+
+.proc li h3 {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.proc li p {
+  max-width: 28ch;
+  font-size: 15px;
+}
+
+/* Medidas é a etapa que trava o pedido; o cartão inteiro fica em destaque. */
+.proc li.hl {
+  flex: 1.4;
+  margin-top: -2px;
+  padding: 34px 28px 32px;
+  border-radius: 0 0 var(--r) var(--r);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.proc li.hl::before {
+  border-color: var(--rosa);
+  background: var(--rosa);
+}
+
+.proc li.hl .k {
+  color: var(--rosa);
+}
+
+.proc li.hl p {
+  max-width: none;
+  font-size: 17px;
+}
+
+@media (max-width: 900px) {
+  .proc {
+    padding: 88px 0 104px;
+  }
+
+  .proc .ruler {
+    display: none;
+  }
+
+  .proc ol {
+    flex-direction: column;
+    margin-left: 6px;
+    border-top: 0;
+    border-left: 2px solid var(--ink);
+  }
+
+  .proc li {
+    padding: 0 0 36px 28px;
+  }
+
+  .proc li::before {
+    top: 6px;
+    left: -8px;
+  }
+
+  .proc li.hl {
+    margin: 0 0 36px -2px;
+    padding: 24px 22px 24px 28px;
+    border-radius: 0 var(--r) var(--r) 0;
+  }
+
+  .proc li.hl::before {
+    top: 30px;
+  }
+}
+
+/* Em 320–369 px "PRODUZIMOS" não cabe nos 44 px da escala. */
+@media (max-width: 369px) {
+  #processo h2 {
+    font-size: 38px;
+  }
+}

@@ -1,0 +1,57 @@
+.cta {
+  padding: 140px 0 150px;
+  overflow: hidden;
+}
+
+.cta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.cta h2 {
+  max-width: 9ch;
+  font-size: var(--fs-cta);
+}
+
+.cta-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.bow-tag {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--paper);
+}
+
+.bow {
+  width: clamp(96px, 9vw, 132px);
+}
+
+.bow img {
+  width: 100%;
+  height: auto;
+}
+
+.btn-cta {
+  min-height: 58px;
+  padding: 0 32px;
+  font-size: 17px;
+}
+
+@media (max-width: 900px) {
+  .cta {
+    padding: 104px 0 112px;
+  }
+}

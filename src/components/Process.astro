@@ -1,0 +1,26 @@
+---
+import { processSteps } from '../data/catalogo';
+import '../styles/process.css';
+---
+
+<section id="processo" class="proc bg-paper" aria-labelledby="h-proc">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-proc" class="display">Como produzimos</h2>
+    </div>
+    <div class="ruler" aria-hidden="true"></div>
+    <ol class="proc-steps">
+      {
+        processSteps.map((step) => (
+          <li class:list={{ hl: step.title === 'Medidas' }}>
+            <span class="k" aria-hidden="true">
+              {step.number}
+            </span>
+            <h3 class="display">{step.title}</h3>
+            <p>{step.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

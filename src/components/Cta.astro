@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import laco from '../assets/brand/laco.png';
+import '../styles/cta.css';
+---
+
+<section class="cta bg-rosa" aria-labelledby="h-cta">
+  <div class="wrap">
+    <div class="cta-grid">
+      <h2 id="h-cta" class="display">Vamos vestir a sua equipe?</h2>
+      <div class="cta-side">
+        <div class="bow-tag" aria-hidden="true">
+          <div class="bow" id="bow">
+            <Image src={laco} alt="" width={132} height={128} loading="lazy" />
+          </div>
+        </div>
+        <a class="btn btn-ink btn-cta" href="#monte">
+          Pedir orçamento
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
