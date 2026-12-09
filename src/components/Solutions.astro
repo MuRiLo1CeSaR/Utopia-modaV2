@@ -1,0 +1,75 @@
+---
+import { Picture } from 'astro:assets';
+import { pieces } from '../data/catalogo';
+import { photos } from '../data/photos';
+import { minimumsSummary } from '../scripts/builder-logic';
+import '../styles/solutions.css';
+---
+
+<section id="solucoes" class="sol bg-ink on-ink" aria-labelledby="h-sol">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-sol" class="display">Nossas soluções</h2>
+      <p>
+        Diferentes modelos, tecidos e técnicas de personalização para atender às necessidades de cada
+        cliente.
+      </p>
+    </div>
+    <ol class="rows">
+      {
+        pieces.map((piece) => {
+          const photo = photos[piece.defaultPhoto];
+          return (
+            <li class="row">
+              {/* O href leva ao builder; a seleção da peça é ligada pelo script da T06,
+                  como no v0. */}
+              <a href="#monte" data-piece={piece.id}>
+                <span class="num" aria-hidden="true">
+                  {piece.ref}
+                </span>
+                <div class="name">
+                  <h3 class="display">{piece.name}</h3>
+                </div>
+                <p class="desc">
+                  {piece.description}
+                  {minimumsSummary(piece).map((summary) => (
+                    <span class="min">{summary}</span>
+                  ))}
+                </p>
+                <div class="slot">
+                  <span class="arrow" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                  <figure>
+                    <Picture
+                      src={photo}
+                      alt={`Foto de ${piece.name} produzida pela Utopia com a marca de um cliente`}
+                      width={photo.width}
+                      height={photo.height}
+                      widths={[200, 440, Math.min(760, photo.width)]}
+                      formats={['avif', 'webp']}
+                      sizes="(max-width: 900px) calc(100vw - 40px), 200px"
+                      loading="lazy"
+                    />
+                  </figure>
+                </div>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  import '../scripts/solutions';
+</script>

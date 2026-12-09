@@ -1,0 +1,199 @@
+.sol {
+  padding: 120px 0 140px;
+}
+
+.sol .sec-head p {
+  max-width: 34ch;
+  color: var(--ink-suave);
+}
+
+.rows {
+  border-top: 1.5px dashed var(--ink-linha);
+}
+
+.row {
+  position: relative;
+  border-bottom: 1.5px dashed var(--ink-linha);
+}
+
+.row a {
+  display: grid;
+  grid-template-columns: minmax(0, 15vw) 1.1fr 1fr 220px;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(72px, 8.4vw, 124px);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: var(--rosa);
+}
+
+.name {
+  min-width: 0;
+}
+
+.row h3 {
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 0.95;
+}
+
+.desc {
+  color: var(--linha);
+  font-size: 15px;
+}
+
+/* 14 px e rosa claro: o v0 usava 12 px em rosa, que reprovava AA sobre o ink. */
+.min {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rosa-claro);
+}
+
+.slot {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.arrow {
+  display: none;
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid var(--paper);
+  border-radius: 50%;
+  place-items: center;
+  transition: opacity 0.2s;
+}
+
+.arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Sem hover (toque) a foto fica estática e visível, sem seta. */
+.slot figure {
+  width: 100%;
+  height: 240px;
+}
+
+.slot figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--r);
+  background: var(--paper-suave);
+}
+
+/* Com cursor, a foto fica escondida e é revelada por hover ou foco de teclado.
+   O `.reveal` é ligado pelo script, que também força o carregamento: um
+   clip-path de área zero sozinho impediria o lazy loading. */
+@media (hover: hover) and (min-width: 901px) {
+  .row figure {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 200px;
+    height: 240px;
+    transform: translateY(-50%);
+    z-index: 4;
+    pointer-events: none;
+    transition: clip-path 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  .row figure img {
+    object-fit: cover;
+    border: 5px solid var(--paper);
+    background: var(--paper);
+  }
+
+  .arrow {
+    display: grid;
+  }
+
+  .sol.reveal .row figure {
+    clip-path: inset(50% 0 50% 0);
+  }
+
+  .sol.reveal .row a:hover figure,
+  .sol.reveal .row a:focus-visible figure {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .row a:hover .arrow,
+  .row a:focus-visible .arrow {
+    opacity: 0;
+  }
+
+  .row a:hover h3,
+  .row a:focus-visible h3 {
+    color: var(--rosa);
+  }
+
+  /* Sem JavaScript não há revelação: a foto fica estática, como no toque. */
+  html:not(.js) .row figure {
+    position: static;
+    width: 100%;
+    height: 240px;
+    transform: none;
+  }
+
+  html:not(.js) .row figure img {
+    object-fit: contain;
+    border: 0;
+    background: var(--paper-suave);
+  }
+
+  html:not(.js) .row .arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .sol {
+    padding: 88px 0 104px;
+  }
+
+  .row a {
+    grid-template-columns: auto 1fr;
+    gap: 6px 18px;
+    padding: 24px 0;
+  }
+
+  .num {
+    grid-row: 1 / 3;
+    align-self: start;
+    font-size: 64px;
+  }
+
+  .desc {
+    grid-column: 2;
+  }
+
+  .slot {
+    grid-column: 1 / 3;
+    justify-content: stretch;
+    margin-top: 14px;
+  }
+
+  .slot figure {
+    height: 170px;
+  }
+}
+
+/* Em 320–369 px o nome em caixa-alta não cabe ao lado do número 64 px. */
+@media (max-width: 369px) {
+  .row h3 {
+    font-size: 22px;
+  }
+}

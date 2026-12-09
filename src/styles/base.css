@@ -48,11 +48,39 @@ input {
   letter-spacing: -0.01em;
 }
 
+.bg-paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.bg-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.bg-rosa {
+  background: var(--rosa);
+  color: var(--ink);
+}
+
 .wrap {
   width: 100%;
   max-width: calc(var(--wrap) + 40px);
   margin: 0 auto;
   padding: 0 20px;
+}
+
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.sec-head h2 {
+  font-size: var(--fs-secao);
 }
 
 .sr-only {

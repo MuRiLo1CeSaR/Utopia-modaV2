@@ -65,6 +65,9 @@ afrouxar o limite**. Sem CLS (medir) e sem rolagem horizontal.
 
 ## T04 — Fio de costura, serrilhado e régua
 
+> **Ordem ajustada em 08/12/2026:** a T04 depende das seções `.zz` e do laço da T07, então roda
+> depois da T07 (T05 → T06 → T07 → T04).
+
 - `thread.ts`: SVG com o fio que alterna entre as laterais a cada seção `.zz` e termina no laço do
   CTA. Recalcular com `ResizeObserver` (corpo e fontes), debounce em resize, cache do comprimento,
   `requestAnimationFrame` no scroll. Com `prefers-reduced-motion`, fio completo e estático.
