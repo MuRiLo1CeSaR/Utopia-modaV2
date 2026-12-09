@@ -257,7 +257,7 @@
 }
 
 .status[data-state="low"] {
-  color: #ffd0e1;
+  color: var(--rosa-claro);
 }
 
 .status[data-state="low"]::before {
@@ -280,8 +280,9 @@
 
 .btn-wa[aria-disabled="true"] {
   background: transparent;
-  border-color: var(--ink-linha);
-  color: var(--ink-linha);
+  border-color: var(--paper);
+  border-style: dashed;
+  color: var(--paper);
   pointer-events: none;
 }
 
@@ -300,6 +301,7 @@
   text-decoration: underline;
   text-decoration-style: dashed;
   text-underline-offset: 4px;
+  white-space: nowrap;
 }
 
 @media (max-width: 900px) {
