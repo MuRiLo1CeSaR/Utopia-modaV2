@@ -9,6 +9,10 @@ const PORT = 4173;
 const ROOT = resolve('reference/v0');
 const OUT = resolve('reference/baseline');
 
+// Os prints full-page são referência visual, não baseline de teste, e o fio em JS
+// do v0 não é determinístico entre execuções. Só são regravados com --full.
+const WITH_FULL = process.argv.includes('--full');
+
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -155,6 +159,26 @@ try {
 
     await page.waitForTimeout(400);
 
+    // Full-page cru, antes de esconder qualquer coisa: o print do hero altera a
+    // altura do documento e o fio do v0 redesenha depois, sujando o full-page.
+    if (WITH_FULL && (screen.name === '1440' || screen.name === '390')) {
+      await page.screenshot({
+        path: join(OUT, `full-${screen.name}.png`),
+        fullPage: true,
+        animations: 'disabled',
+      });
+    }
+
+    // A borda serrilhada da seção seguinte invade os últimos 11 px do hero.
+    // A barra "Estudo de home" é andaime de estudo e não faz parte do produto (T03);
+    // a 390 ela quebra em duas linhas e coloca o hero em y fracionário (160,14),
+    // mudando o anti-aliasing do texto de todo o hero. O print deve medir o hero,
+    // não o andaime.
+    const hideNextEdge = await page.addStyleTag({
+      content: '.zz::before{display:none !important}.switch{display:none !important}',
+    });
+    await page.waitForTimeout(50);
+
     const hero = page.locator('.hero-a');
     const box = await hero.boundingBox();
     if (!box) throw new Error(`Hero sem bounding box em ${screen.name}px`);
@@ -164,27 +188,12 @@ try {
       );
     }
 
-    // A borda serrilhada da seção seguinte invade os últimos 11 px do hero.
-    // O print do hero deve conter só o hero; os prints full-page mantêm o v0 cru.
-    const hideNextEdge = await page.addStyleTag({
-      content: '.zz::before{display:none !important}',
-    });
-    await page.waitForTimeout(50);
-
     await hero.screenshot({
       path: join(OUT, `hero-${screen.name}.png`),
       animations: 'disabled',
     });
 
     await hideNextEdge.evaluate((el) => el.remove());
-
-    if (screen.name === '1440' || screen.name === '390') {
-      await page.screenshot({
-        path: join(OUT, `full-${screen.name}.png`),
-        fullPage: true,
-        animations: 'disabled',
-      });
-    }
 
     console.log(
       `ok ${screen.name}px — hero ${Math.round(box.width)}x${Math.round(box.height)}` +
