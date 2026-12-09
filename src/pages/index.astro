@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
 ---
 
 <Base title="Utopia Uniformes">
-  <div class="wrap foundation">
-    <h1 class="display">Utopia Uniformes</h1>
-    <p>Produção própria há mais de 20 anos. Do tecido ao acabamento.</p>
-  </div>
+  <Header />
+  <main id="topo" tabindex="-1">
+    <Hero />
+  </main>
 </Base>

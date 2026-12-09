@@ -1,0 +1,98 @@
+header {
+  background: var(--paper);
+}
+
+header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 84px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 44px;
+  width: auto;
+}
+
+nav ul {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--rosa);
+  text-underline-offset: 6px;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font: 700 14px var(--font-body);
+  letter-spacing: 0.06em;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  html.js nav ul {
+    display: none;
+  }
+
+  html.js .menu-btn {
+    display: inline-block;
+  }
+
+  header .hide-m {
+    display: none;
+  }
+
+  html.js nav.open ul {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 84px;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    padding: 16px 20px 24px;
+    gap: 16px;
+    border-bottom: 1.5px dashed var(--ink);
+    z-index: 20;
+  }
+
+  /* Sem JavaScript o menu não pode sumir: vira uma lista simples no cabeçalho. */
+  html:not(.js) header .wrap {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  html:not(.js) nav {
+    order: 3;
+    width: 100%;
+  }
+
+  html:not(.js) nav ul {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+}

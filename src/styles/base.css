@@ -17,6 +17,7 @@ body {
   font-size: var(--fs-body);
   line-height: 1.55;
   overflow-x: hidden;
+  position: relative;
 }
 
 ol,
@@ -90,20 +91,6 @@ input {
 
 .on-ink :focus-visible {
   outline-color: var(--paper);
-}
-
-/* Conteúdo provisório da fundação; substituído pelo hero na T03. */
-.foundation {
-  padding: 80px 0;
-}
-
-.foundation h1 {
-  font-size: var(--fs-secao);
-}
-
-.foundation p {
-  max-width: 50ch;
-  margin-top: 24px;
 }
 
 @media (prefers-reduced-motion: reduce) {

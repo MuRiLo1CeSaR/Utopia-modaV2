@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-utopia.png';
+import '../styles/header.css';
+---
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Utopia Uniformes, início">
+      <Image src={logo} alt="Utopia" width={208} height={88} loading="eager" />
+    </a>
+    <nav id="nav" aria-label="Principal">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <ul id="nav-list">
+        <li><a href="#solucoes">Soluções</a></li>
+        <li><a href="#monte">Monte seu pedido</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-ink hide-m" href="#monte">Pedir orçamento</a>
+  </div>
+</header>
+
+<script>
+  import '../scripts/nav';
+</script>

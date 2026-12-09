@@ -1,0 +1,46 @@
+---
+import { Picture } from 'astro:assets';
+import equipe from '../assets/fotos/equipe.jpg';
+import '../styles/hero.css';
+---
+
+<section class="hero-a bg-paper" aria-labelledby="h1a">
+  <div class="wrap">
+    <div class="grid">
+      <div class="photo">
+        <div class="ruler-v" aria-hidden="true"></div>
+        <figure>
+          {/* No desktop a foto tem altura fixa de 1448 px (como no v0), então a fonte
+              precisa de 1086 px de largura para cobrir a caixa sem ampliação vertical. */}
+          <Picture
+            src={equipe}
+            alt="Equipe da Utopia Uniformes vestindo camisetas da campanha Setembro Amarelo produzidas pela própria fábrica"
+            width={1086}
+            height={1448}
+            widths={[350, 448, 560, 710, 896, 1086]}
+            formats={['avif', 'webp']}
+            sizes="(max-width: 900px) 100vw, 1086px"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption><span>Equipe Utopia</span><span>Produção própria</span></figcaption>
+        </figure>
+      </div>
+      <h1 id="h1a" class="display">
+        <span class="bgw"
+          >Uniformes que carregam a <span class="stitch-word">identidade</span> da sua empresa.</span
+        >
+      </h1>
+      <p class="sub">Produção própria há mais de 20 anos. Do tecido ao acabamento.</p>
+      <div class="ctas">
+        <a class="btn btn-ink" href="#monte">
+          Pedir orçamento
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+        <a class="btn btn-line" href="#solucoes">Ver soluções</a>
+      </div>
+    </div>
+  </div>
+</section>
