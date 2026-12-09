@@ -1,0 +1,345 @@
+.monte {
+  padding: 120px 0 140px;
+}
+
+.monte .sec-head h2 {
+  max-width: 9ch;
+}
+
+.builder {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--r);
+}
+
+.builder .intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 20px 24px;
+  border-bottom: 1.5px dashed var(--ink);
+}
+
+.builder .intro p {
+  flex: 1 1 300px;
+  max-width: 60ch;
+  font-size: 15px;
+}
+
+/* Prévia da combinação: mockup transparente direto sobre o papel. */
+.preview {
+  flex: none;
+  width: 132px;
+  height: 160px;
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* display:flex do .opts venceria o atributo hidden (estilo do autor > UA). */
+.preview[hidden],
+.opts[hidden] {
+  display: none;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: 1.25fr 1.15fr 0.9fr;
+}
+
+.step {
+  min-width: 0;
+  border: 0;
+  padding: 28px 24px;
+}
+
+.step + .step {
+  border-left: 1.5px dashed var(--ink);
+}
+
+.step legend {
+  display: flex;
+  float: left;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 0;
+}
+
+.step legend ~ * {
+  clear: both;
+}
+
+.step legend .n {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 0.8;
+  color: var(--rosa-texto);
+}
+
+.step legend .t {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+}
+
+.opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.opt {
+  position: relative;
+}
+
+.opt input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opt span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+/* 14 px e caixa normal: o v0 usava 11 px em caixa-alta espaçada. */
+.opt small {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rosa-texto);
+}
+
+.opt.tech span {
+  min-width: 150px;
+  padding: 10px 14px;
+  border-radius: var(--r);
+}
+
+.opt input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.opt input:checked + span small {
+  color: var(--rosa-claro);
+}
+
+.opt input:focus-visible + span {
+  outline: 3px solid var(--rosa-texto);
+  outline-offset: 2px;
+}
+
+.opt span:hover {
+  background: var(--paper-suave);
+}
+
+.opt input:checked + span:hover {
+  background: var(--ink);
+}
+
+.qty {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  max-width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.qty button {
+  width: 52px;
+  background: transparent;
+  border: 0;
+  font: 800 22px var(--font-display);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.qty button:hover {
+  background: var(--paper-suave);
+}
+
+.qty input {
+  width: 84px;
+  padding: 10px 0;
+  border: 0;
+  border-right: 1.5px dashed var(--ink);
+  border-left: 1.5px dashed var(--ink);
+  background: transparent;
+  font: 800 26px var(--font-display);
+  text-align: center;
+  appearance: textfield;
+}
+
+.qty input::-webkit-outer-spin-button,
+.qty input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* O overflow:hidden do .qty cortaria um outline externo. */
+.qty button:focus-visible,
+.qty input:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -6px;
+}
+
+.qty-label {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  border-radius: 0 0 2px 2px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.minbox {
+  display: flex;
+  flex-direction: column;
+}
+
+.minbox-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.minbox b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.status::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.status[data-state="low"] {
+  color: #ffd0e1;
+}
+
+.status[data-state="low"]::before {
+  background: var(--rosa);
+}
+
+/* ink sobre rosa dá 4,2:1; a partir de 18,66 px em negrito passa em AA. */
+.btn-wa {
+  justify-content: center;
+  background: var(--rosa);
+  border-color: var(--rosa);
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.btn-wa:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+
+.btn-wa[aria-disabled="true"] {
+  background: transparent;
+  border-color: var(--ink-linha);
+  color: var(--ink-linha);
+  pointer-events: none;
+}
+
+.result noscript {
+  grid-column: 1 / -1;
+}
+
+.noscript {
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--ink-linha);
+  font-size: 14px;
+}
+
+.noscript a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .monte {
+    padding: 88px 0 104px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .step + .step {
+    border-top: 1.5px dashed var(--ink);
+    border-left: 0;
+  }
+
+  .result {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .preview {
+    width: 108px;
+    height: 132px;
+  }
+}
+
+@media (max-width: 420px) {
+  .minbox b {
+    font-size: 28px;
+  }
+}
+
+/* Em 320–369 px o botão quebra em duas linhas com a seta e o padding padrão. */
+@media (max-width: 369px) {
+  .btn-wa {
+    padding: 0 12px;
+  }
+
+  .btn-wa svg {
+    display: none;
+  }
+}

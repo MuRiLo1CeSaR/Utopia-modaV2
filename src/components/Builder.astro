@@ -1,0 +1,176 @@
+---
+import { Picture } from 'astro:assets';
+import {
+  BUILDER_WHATSAPP,
+  PHOTO_KEYS,
+  contacts,
+  findPiece,
+  initialSelection,
+  pieces,
+  type PhotoKey,
+} from '../data/catalogo';
+import { photos } from '../data/photos';
+import {
+  evaluateBuilder,
+  photoKeyFor,
+  selectTechnique,
+  techniqueLabel,
+} from '../scripts/builder-logic';
+import '../styles/builder.css';
+
+const initialPiece = findPiece(initialSelection.pieceId);
+const initialTechnique = selectTechnique(initialPiece, initialSelection.techniqueName);
+const initial = evaluateBuilder(initialPiece, initialTechnique, initialSelection.quantity);
+const initialPhoto = photoKeyFor(initialPiece, initialTechnique.name);
+const plainWhatsAppUrl = `https://wa.me/${BUILDER_WHATSAPP}`;
+
+/** O catálogo não descreve as fotos em texto; a legenda segue o MANIFEST. */
+const previewAlts: Record<PhotoKey, string> = {
+  'produtos/camisetas': 'Camiseta com estampa em DTF, produzida pela Utopia',
+  'produtos/polos': 'Polo com bordado, produzida pela Utopia',
+  'produtos/promocionais': 'Camisa promocional, produzida pela Utopia',
+  'produtos/sociais': 'Camisa social com bordado, produzida pela Utopia',
+  'produtos-extras/tecnica-silk-camisetas': 'Camiseta com silk screen, produzida pela Utopia',
+  'produtos-extras/tecnica-silk-polos': 'Polo com silk screen, produzida pela Utopia',
+  'produtos-extras/operacional-calca': 'Calça do uniforme operacional, produzida pela Utopia',
+};
+---
+
+<section id="monte" class="monte bg-rosa" aria-labelledby="h-monte">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-monte" class="display">Monte seu pedido</h2>
+    </div>
+
+    <form class="builder" id="builder">
+      <div class="intro">
+        <p>Escolha a peça, a técnica e a quantidade. O mínimo da combinação aparece na hora.</p>
+        {
+          PHOTO_KEYS.map((key) => (
+            <figure class="preview" data-photo={key} hidden={key !== initialPhoto}>
+              <Picture
+                src={photos[key]}
+                alt={previewAlts[key]}
+                width={photos[key].width}
+                height={photos[key].height}
+                widths={[132, 264, 396]}
+                formats={['avif', 'webp']}
+                sizes="132px"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ))
+        }
+      </div>
+
+      <div class="steps">
+        <fieldset class="step">
+          <legend><span class="n">1</span><span class="t">Peça</span></legend>
+          <div class="opts">
+            {
+              pieces.map((piece) => (
+                <label class="opt">
+                  <input
+                    type="radio"
+                    name="peca"
+                    value={piece.id}
+                    checked={piece.id === initialPiece.id}
+                  />
+                  <span>{piece.name}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="n">2</span><span class="t">Técnica</span></legend>
+          {
+            pieces.map((piece) => (
+              <div
+                class="opts"
+                data-piece-panel={piece.id}
+                hidden={piece.id !== initialPiece.id}
+              >
+                {piece.techniques.map((technique) => (
+                  <label class="opt tech">
+                    <input
+                      type="radio"
+                      name="tecnica"
+                      value={technique.name}
+                      checked={
+                        piece.id === initialPiece.id && technique.name === initialTechnique.name
+                      }
+                    />
+                    <span>
+                      {technique.name}
+                      <small>{techniqueLabel(technique)}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            ))
+          }
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="n">3</span><span class="t">Quantidade</span></legend>
+          <label class="sr-only" for="qtd">Quantidade de peças</label>
+          <div class="qty">
+            <button type="button" data-step="-1" aria-label="Diminuir quantidade">−</button>
+            <input
+              id="qtd"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="99999"
+              value={initialSelection.quantity}
+            />
+            <button type="button" data-step="1" aria-label="Aumentar quantidade">+</button>
+          </div>
+          <span class="qty-label">unidades</span>
+        </fieldset>
+      </div>
+
+      <div class="result on-ink">
+        <div class="minbox">
+          <span class="minbox-label">Mínimo da combinação</span>
+          <b id="min">{initial.minimumText}</b>
+        </div>
+        <p class="status" id="status" data-state={initial.state} aria-live="polite">
+          {initial.statusText}
+        </p>
+        <a
+          class="btn btn-wa"
+          id="wa"
+          href={plainWhatsAppUrl}
+          target="_blank"
+          rel="noopener"
+          aria-disabled={initial.whatsappEnabled ? 'false' : 'true'}
+          tabindex={initial.whatsappEnabled ? 0 : -1}
+        >
+          Enviar no WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+        <noscript>
+          <p class="noscript">
+            Sem JavaScript, o mínimo não acompanha a escolha. Fale com a gente:
+            {
+              contacts.whatsapp.map((contact, index) => (
+                <>
+                  {index > 0 ? ' ou ' : ' '}
+                  <a href={`https://wa.me/${contact.intl}`} target="_blank" rel="noopener">
+                    {contact.display}
+                  </a>
+                </>
+              ))
+            }.
+          </p>
+        </noscript>
+      </div>
+    </form>
+  </div>
+</section>
