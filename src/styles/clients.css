@@ -1,0 +1,41 @@
+.clients {
+  padding: 120px 0 140px;
+}
+
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 40px 32px;
+  align-items: center;
+}
+
+.client-item {
+  filter: grayscale(1) contrast(1.2);
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  transition: filter 0.3s, opacity 0.3s, transform 0.3s;
+}
+
+.client-item:hover,
+.client-item:focus-within {
+  filter: grayscale(0) contrast(1);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.client-item img {
+  width: 100%;
+  height: auto;
+  max-height: 80px;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .clients {
+    padding: 88px 0 104px;
+  }
+
+  .clients-grid {
+    gap: 32px 24px;
+  }
+}

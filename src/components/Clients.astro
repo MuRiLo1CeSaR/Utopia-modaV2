@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import { clientLogos, clients } from "../data/clients";
+import "../styles/clients.css";
+---
+
+<section id="clientes" class="clients bg-paper" aria-labelledby="h-clientes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-clientes" class="display">Clientes</h2>
+    </div>
+    <ul class="clients-grid" role="list">
+      {clients.map((client) => (
+        <li class="client-item">
+          <Image
+            src={clientLogos[client.key]}
+            alt={client.name}
+            width={200}
+            height={100}
+            loading="lazy"
+            decoding="async"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
