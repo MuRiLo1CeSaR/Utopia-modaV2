@@ -7,21 +7,63 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/buttons.css';
 import archivo800 from '@fontsource/archivo/files/archivo-latin-800-normal.woff2?url';
+import JsonLd from '../components/JsonLd.astro';
 
 interface Props {
   title: string;
+  description?: string;
+  image?: string;
+  url?: string;
 }
 
-const { title } = Astro.props;
----
+const {
+  title,
+  description = 'Fábrica de uniformes personalizados. Produção própria há mais de 20 anos. Camisetas, polos, sociais, promocionais e operacionais. Orçamento via WhatsApp.',
+  image = '/og-image.png',
+  url = 'https://utopiauniformes.com.br/',
+} = Astro.props;
 
+const canonicalUrl = new URL(url, 'https://utopiauniformes.com.br').href;
+const ogImageUrl = new URL(image, 'https://utopiauniformes.com.br').href;
+---
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{title}</title>
+    <title>{title === 'Utopia Uniformes' ? 'Utopia Uniformes' : `${title} | Utopia Uniformes`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title === 'Utopia Uniformes' ? 'Utopia Uniformes' : `${title} | Utopia Uniformes`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Utopia Uniformes" />
+    <meta property="og:locale" content="pt_BR" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title === 'Utopia Uniformes' ? 'Utopia Uniformes' : `${title} | Utopia Uniformes`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#f63e81" />
+    
+    <!-- Preload font -->
     <link rel="preload" href={archivo800} as="font" type="font/woff2" crossorigin="anonymous" />
+    
+    <!-- JSON-LD -->
+    <JsonLd />
+    
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>

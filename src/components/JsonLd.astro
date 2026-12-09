@@ -1,0 +1,22 @@
+---
+import { contacts } from '../data/catalogo';
+---
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Utopia Uniformes",
+  "description": "Fábrica de uniformes personalizados. Produção própria há mais de 20 anos. Camisetas, polos, sociais, promocionais e operacionais. Orçamento via WhatsApp.",
+  "url": "https://utopiauniformes.com.br/",
+  "logo": "https://utopiauniformes.com.br/og-image.png",
+  "telephone": "+5528999597551",
+  "email": contacts.email,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": contacts.addresses.map(a => a.line).join(', ')
+  },
+  "sameAs": [
+    contacts.instagram.url
+  ],
+  "priceRange": "Não informado"
+}, null, 2)}></script>

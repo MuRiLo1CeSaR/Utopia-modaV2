@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title="Página não encontrada">
+  <Header />
+  <main id="topo" tabindex="-1" class="not-found">
+    <div class="wrap">
+      <h1 class="display">Página não encontrada</h1>
+      <p class="not-found-text">Desculpe, a página que você procura não existe ou foi movida.</p>
+      <div class="not-found-links">
+        <a class="btn btn-ink" href="#topo">Voltar ao início</a>
+        <a class="btn btn-line" href="#solucoes">Ver soluções</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .not-found {
+    padding: 120px 0;
+    text-align: center;
+  }
+  .not-found-text {
+    font-size: 20px;
+    max-width: 40ch;
+    margin: 24px auto 40px;
+    color: var(--ink-suave);
+  }
+  .not-found-links {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 900px) {
+    .not-found {
+      padding: 88px 0;
+    }
+  }
+</style>

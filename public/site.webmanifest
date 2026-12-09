@@ -1,0 +1,21 @@
+{
+  "name": "Utopia Uniformes",
+  "short_name": "Utopia",
+  "description": "Fábrica de uniformes personalizados. Produção própria há mais de 20 anos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f6f6",
+  "theme_color": "#f63e81",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
