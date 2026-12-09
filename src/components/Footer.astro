@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import { contacts } from '../data/catalogo';
+import logo from '../assets/brand/logo-utopia.png';
+import '../styles/footer.css';
+
+const mapsUrl = (address: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+---
+
+<footer id="contato" class="site-footer bg-ink on-ink">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="logo-box">
+        <Image src={logo} alt="Utopia Uniformes" width={113} height={48} loading="lazy" />
+      </div>
+
+      <dl class="foot-cols">
+        <div>
+          <dt>WhatsApp</dt>
+          <dd>
+            {
+              contacts.whatsapp.map((contact, index) => (
+                <>
+                  {index > 0 && <br />}
+                  <a href={`https://wa.me/${contact.intl}`} target="_blank" rel="noopener">
+                    {contact.display}
+                  </a>
+                </>
+              ))
+            }
+          </dd>
+        </div>
+
+        <div>
+          <dt>E-mail</dt>
+          <dd>
+            <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Instagram</dt>
+          <dd>
+            <a href={contacts.instagram.url} target="_blank" rel="noopener">
+              {contacts.instagram.handle}
+            </a>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Endereços</dt>
+          <dd>
+            <ul class="addresses">
+              {
+                contacts.addresses.map((address) => (
+                  <li>
+                    <a href={mapsUrl(address.line)} target="_blank" rel="noopener">
+                      {address.line}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <p class="foot-base">Produção própria há mais de 20 anos.</p>
+  </div>
+</footer>

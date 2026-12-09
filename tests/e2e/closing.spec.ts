@@ -1,6 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { processSteps } from '../../src/data/catalogo';
+import { contacts, processSteps } from '../../src/data/catalogo';
+
+const MAPS_ORIGIN = 'https://www.google.com';
+const MAPS_PATH = '/maps/search/';
 
 async function openSection(page: Page, selector: string) {
   await page.goto('/');
@@ -65,15 +68,61 @@ test.describe('cta final', () => {
   });
 });
 
+test.describe('rodapé', () => {
+  test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+
+  test('traz os contatos, os dois endereços e os links corretos', async ({ page }) => {
+    await openSection(page, '#contato');
+
+    const footer = page.locator('#contato');
+    await expect(footer.locator('.logo-box img')).toBeVisible();
+
+    const whatsapp = footer.locator('a[href^="https://wa.me/"]');
+    await expect(whatsapp).toHaveCount(2);
+    await expect(whatsapp.nth(0)).toHaveAttribute('href', 'https://wa.me/5528999597551');
+    await expect(whatsapp.nth(1)).toHaveAttribute('href', 'https://wa.me/5528999648493');
+    await expect(whatsapp.nth(0)).toHaveText('28 99959-7551');
+    await expect(whatsapp.nth(1)).toHaveText('28 99964-8493');
+
+    await expect(footer.getByRole('link', { name: contacts.email })).toHaveAttribute(
+      'href',
+      `mailto:${contacts.email}`,
+    );
+
+    const instagram = footer.getByRole('link', { name: contacts.instagram.handle });
+    await expect(instagram).toHaveAttribute('href', contacts.instagram.url);
+    await expect(instagram).toHaveAttribute('target', '_blank');
+
+    const maps = footer.locator('a[href*="google.com/maps"]');
+    await expect(maps).toHaveCount(contacts.addresses.length);
+
+    const hrefs = await maps.evaluateAll((links) =>
+      links.map((link) => link.getAttribute('href') ?? ''),
+    );
+
+    for (const [index, address] of contacts.addresses.entries()) {
+      const url = new URL(hrefs[index]);
+      expect(url.origin).toBe(MAPS_ORIGIN);
+      expect(url.pathname).toBe(MAPS_PATH);
+      expect(url.searchParams.get('query')).toBe(address.line);
+      await expect(maps.nth(index)).toHaveText(address.line);
+    }
+
+    // O catálogo não informa a cidade; nada de afirmar Cachoeiro.
+    await expect(footer).not.toContainText('Cachoeiro');
+  });
+});
+
 test.describe('fechamento da página', () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
 
-  test('axe sem violações nas seções', async ({ page }) => {
+  test('axe sem violações nas três seções', async ({ page }) => {
     await page.goto('/');
 
     const results = await new AxeBuilder({ page })
       .include('#processo')
       .include('.cta')
+      .include('#contato')
       .analyze();
 
     expect(results.violations).toEqual([]);
@@ -110,10 +159,15 @@ test.describe('fechamento da página', () => {
 test.describe('sem JavaScript', () => {
   test.use({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
 
-  test('mantém processo e cta visíveis', async ({ page }) => {
+  test('mantém processo, cta e contatos visíveis', async ({ page }) => {
     await page.goto('/');
 
     await expect(page.locator('#processo ol > li')).toHaveCount(processSteps.length);
     await expect(page.locator('.cta #bow img')).toBeVisible();
+    await expect(page.locator('#contato a[href^="https://wa.me/"]')).toHaveCount(2);
+    await expect(page.locator('#contato a[href^="mailto:"]')).toHaveCount(1);
+    await expect(page.locator('#contato a[href*="google.com/maps"]')).toHaveCount(
+      contacts.addresses.length,
+    );
   });
 });

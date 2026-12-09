@@ -1,0 +1,92 @@
+.site-footer {
+  padding: 72px 0 40px;
+}
+
+.foot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.logo-box {
+  align-self: flex-start;
+  padding: 16px 20px;
+  border-radius: var(--r);
+  background: var(--paper);
+}
+
+.logo-box img {
+  width: auto;
+  height: 48px;
+}
+
+.foot-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+/* 14 px em rosa claro: o v0 usava 11 px em rosa sobre ink e reprovava AA. */
+.foot-cols dt {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rosa-claro);
+}
+
+.foot-cols dd {
+  font-size: 15px;
+}
+
+.foot-cols a {
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--rosa-claro);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.foot-cols a:hover {
+  text-decoration-style: solid;
+}
+
+.addresses {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 32ch;
+}
+
+.foot-base {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1.5px dashed var(--ink-linha);
+  font-size: 14px;
+  color: var(--ink-suave);
+}
+
+@media (max-width: 900px) {
+  .site-footer {
+    padding: 56px 0 32px;
+  }
+
+  .foot-cols {
+    gap: 28px 40px;
+  }
+
+  .foot-base {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 420px) {
+  .foot-cols {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .addresses {
+    max-width: none;
+  }
+}
