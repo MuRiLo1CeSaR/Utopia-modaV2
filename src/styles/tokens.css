@@ -1,0 +1,29 @@
+:root {
+  /* Cores do design.md */
+  --ink: #272728;
+  --paper: #f7f6f6;
+  --rosa: #f63e81;
+  --rosa-texto: #c71f5e;
+  --rosa-claro: #ff7baa;
+  --linha: #d9d6d6;
+
+  /* Cinzas de apoio consolidados */
+  --ink-linha: #6a6a6c;
+  --ink-suave: #cfcdcd;
+  --paper-suave: #ecebeb;
+
+  /* Largura, gutter e raio */
+  --wrap: 1200px;
+  --gut: max(20px, calc((100vw - var(--wrap)) / 2));
+  --r: 4px;
+
+  /* Tipografia */
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-body: "Open Sans", system-ui, sans-serif;
+  --fs-hero: clamp(52px, 9.4vw, 140px);
+  --fs-hero-mobile: clamp(44px, 12.6vw, 96px);
+  --fs-secao: clamp(44px, 7vw, 104px);
+  --fs-cta: clamp(60px, 11vw, 170px);
+  --fs-sub: 20px;
+  --fs-body: 16px;
+}
