@@ -1,0 +1,19 @@
+---
+import '../styles/thread.css';
+---
+
+<svg id="thread" aria-hidden="true" focusable="false" viewBox="0 0 1 1" preserveAspectRatio="none">
+  <defs>
+    <mask id="sew" maskUnits="userSpaceOnUse">
+      <path id="sewPath" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" d="M 0 0" />
+    </mask>
+  </defs>
+  <g mask="url(#sew)">
+    <path id="halo" fill="none" stroke="var(--paper)" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 9" opacity="0.9" d="M 0 0" />
+    <path id="fio" fill="none" stroke="var(--rosa)" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 9" d="M 0 0" />
+  </g>
+</svg>
+
+<script>
+  import '../scripts/thread';
+</script>
