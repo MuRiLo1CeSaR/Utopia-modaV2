@@ -5,8 +5,8 @@ import {
   Triangle,
   RenderTarget,
   Texture,
-  Vec2,
-} from 'ogl';
+} from "ogl";
+
 
 const SWELL_PRESETS = {
   swell: {
@@ -611,14 +611,18 @@ export function createMicroSlats(options: MicroSlatsOptions) {
 
   const run = (mesh: Mesh, target: RenderTarget) => renderer.render({ scene: mesh, target, clear: false });
 
+  // Raw WebGL2 constants for half-float render targets
+  const HALF_FLOAT = 0x8D61;
+  const RGBA16F = 0x881A;
+
   const createFloatTarget = (w: number, h: number) =>
     new RenderTarget(gl, {
       width: w,
       height: h,
       depth: false,
-      type: gl.HALF_FLOAT,
+      type: HALF_FLOAT,
       format: gl.RGBA,
-      internalFormat: gl.RGBA16F,
+      internalFormat: RGBA16F,
       minFilter: gl.LINEAR,
       magFilter: gl.LINEAR,
     });
@@ -1061,3 +1065,4 @@ export function createMicroSlats(options: MicroSlatsOptions) {
     },
   };
 }
+
